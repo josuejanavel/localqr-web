@@ -154,6 +154,17 @@
     .showcase-box h2 { font-family:"Space Grotesk"; font-size:40px; line-height:1.1; letter-spacing:-.05em; }
     .showcase-box p { color:var(--muted); }
     .showcase-preview { min-height:330px; display:grid; place-items:center; border-radius:22px; background:radial-gradient(circle,#e7efff,#f7f9fd 70%); }
+    /* Imagen real de la miniweb */
+.miniweb-preview-image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 480px;
+    object-fit: contain;
+    border-radius: 18px;
+    box-shadow: 0 22px 50px rgba(9, 20, 50, .16);
+}
     .preview-card { width:210px; padding:20px; border-radius:22px; background:#fff; box-shadow:var(--shadow); text-align:center; }
     .preview-card .screen-logo { width:48px;height:48px;border-radius:15px;background:var(--blue);margin:0 auto 12px; }
     .preview-card strong { display:block; }
@@ -400,17 +411,14 @@
           <p>Con Multilink podés reunir redes sociales, WhatsApp, catálogo, horarios, ubicación y otros datos importantes en una página simple, visual y adaptada a tu negocio.</p>
           <a class="btn btn-outline" href="https://localqrsj.github.io/comercio/" target="_blank" rel="noopener">Ver ejemplo de miniweb ↗</a>
         </div>
-        <div class="showcase-preview" aria-label="Vista ilustrativa de una miniweb">
-          <div class="preview-card">
-            <div class="screen-logo"></div>
-            <strong>Tu comercio</strong><small>Todo lo que necesitás, en un lugar</small>
-            <div class="preview-link">WhatsApp</div>
-            <div class="preview-link">Instagram</div>
-            <div class="preview-link">Catálogo de productos</div>
-            <div class="preview-link">Cómo llegar</div>
-            <div class="preview-link">Horarios de atención</div>
-          </div>
-        </div>
+        <div class="showcase-preview" aria-label="Ejemplo real de una miniweb personalizada">
+  <img
+    src="assets/miniweb-ejemplo.png"
+    alt="Ejemplo de miniweb personalizada de LocalQR"
+    class="miniweb-preview-image"
+    loading="lazy"
+  >
+</div>
       </div>
     </section>
 
