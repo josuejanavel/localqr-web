@@ -223,6 +223,36 @@
       .footer-row { flex-direction:column; text-align:center; }
       .footer-links { flex-wrap:wrap; justify-content:center; }
     }
+
+    /* Sección comercial y suscripción Multilink */
+    .multilink-section { background:linear-gradient(180deg,#f5f7fb 0%,#fff 100%); }
+    .multilink-panel { display:grid; grid-template-columns:1fr 1fr; gap:54px; align-items:center; padding:48px; border:1px solid #e5eaf3; border-radius:30px; background:#fff; box-shadow:var(--shadow); }
+    .multilink-copy h2 { margin:16px 0; font-family:"Space Grotesk"; font-size:clamp(36px,4.4vw,54px); line-height:1.06; letter-spacing:-.055em; }
+    .multilink-copy > p { color:var(--muted); font-size:16px; }
+    .multilink-price { margin:26px 0; padding:22px 24px; border-radius:20px; color:#fff; background:linear-gradient(135deg,#101722,#1b2b43); }
+    .multilink-price small { display:block; color:#c5d2e4; font-size:12px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+    .multilink-price strong { display:block; margin:2px 0; font-family:"Space Grotesk"; font-size:clamp(42px,5vw,58px); line-height:1.1; letter-spacing:-.06em; }
+    .multilink-price span { color:#c5d2e4; font-size:13px; }
+    .multilink-features { display:grid; grid-template-columns:1fr 1fr; gap:13px 18px; margin:24px 0 30px; padding:0; list-style:none; }
+    .multilink-features li { display:flex; gap:10px; align-items:flex-start; color:#424c5c; font-size:14px; }
+    .multilink-features li:before { content:"✓"; flex:0 0 auto; color:var(--blue); font-weight:900; }
+    .multilink-actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .multilink-note { margin:14px 0 0; color:#8992a0; font-size:12px; }
+    .multilink-visual { min-height:440px; display:grid; place-items:center; padding:24px; border-radius:24px; background:radial-gradient(circle,#e7efff,#f7f9fd 72%); }
+    .multilink-visual img { display:block; max-width:100%; max-height:490px; width:auto; height:auto; object-fit:contain; border-radius:18px; box-shadow:0 22px 50px rgba(9,20,50,.16); }
+    .multilink-ribbon { display:inline-flex; padding:7px 12px; border-radius:99px; background:#eaf8f0; color:#16834b; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+    @media (max-width:850px) {
+      .multilink-panel { grid-template-columns:1fr; gap:30px; padding:32px; }
+      .multilink-visual { min-height:320px; }
+    }
+    @media (max-width:650px) {
+      .multilink-panel { padding:23px; }
+      .multilink-features { grid-template-columns:1fr; }
+      .multilink-actions { flex-direction:column; }
+      .multilink-actions .btn { width:100%; }
+      .multilink-visual { min-height:260px; padding:16px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior:auto; }
       *,*::before,*::after { transition:none !important; }
@@ -267,6 +297,7 @@
         <a href="#productos">Productos</a>
         <a href="#como-funciona">Cómo funciona</a>
         <a href="#beneficios">Beneficios</a>
+        <a href="#multilink">Multilink</a>
         <a href="#preguntas">Preguntas</a>
       </nav>
       <a class="btn btn-primary" href="https://wa.me/5492646107820?text=Hola%20LocalQR%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener">Quiero mi placa <span>↗</span></a>
@@ -365,7 +396,7 @@
               <li>Información de tu comercio en un solo lugar</li>
               <li>Servicio con abono mensual</li>
             </ul>
-            <a class="btn btn-primary" href="https://wa.me/5492646107820?text=Hola%20LocalQR%2C%20quiero%20consultar%20por%20la%20Placa%20Multilink" target="_blank" rel="noopener">Consultar por Multilink <span>↗</span></a>
+            <a class="btn btn-primary" href="#multilink">Conocé Multilink <span>↓</span></a>
           </article>
         </div>
       </div>
@@ -422,6 +453,48 @@
       </div>
     </section>
 
+
+    <section class="multilink-section" id="multilink">
+      <div class="container">
+        <div class="multilink-panel">
+          <div class="multilink-copy">
+            <span class="eyebrow"><i></i> Conocé Multilink</span>
+            <h2>Todo lo que tu negocio necesita mostrar, en un solo lugar.</h2>
+            <p>Tu propia miniweb personalizada para reunir la información de tu comercio y compartirla fácilmente con tus clientes. Un espacio digital práctico, siempre disponible y pensado para tu marca.</p>
+
+            <div class="multilink-price">
+              <small>Tu Multilink por solo</small>
+              <strong>$6.990</strong>
+              <span>pesos argentinos por mes</span>
+            </div>
+
+            <span class="multilink-ribbon">Todo incluido en tu abono mensual</span>
+            <ul class="multilink-features">
+              <li>Miniweb personalizada con la identidad de tu negocio</li>
+              <li>Placa QR con calco de 20 × 20 cm para colocar en tu local</li>
+              <li>Catálogo digital de productos y servicios</li>
+              <li>Alojamiento de imágenes, PDF y otros archivos</li>
+              <li>Accesos directos a WhatsApp y redes sociales</li>
+              <li>Información, horarios y ubicación de tu comercio</li>
+              <li>Cambios y actualizaciones de contenido</li>
+              <li>Alojamiento y mantenimiento de tu miniweb</li>
+            </ul>
+
+            <div class="multilink-actions">
+              <!-- Reemplazar por el enlace de suscripción recurrente de Mercado Pago. Configurar en Mercado Pago la URL de retorno: https://localqr.com.ar/suscripcion/ -->
+              <a class="btn btn-primary" href="https://mpago.la/1LG8jxf" target="_blank" rel="noopener">Suscribirme ahora <span>↗</span></a>
+              <a class="btn btn-outline" href="https://wa.me/5492646107820?text=Hola%20LocalQR%2C%20quiero%20consultar%20por%20Multilink" target="_blank" rel="noopener">Tengo una consulta</a>
+            </div>
+            <p class="multilink-note">Abono mensual. Una vez realizada la suscripción, coordinamos con vos la personalización y puesta en marcha de tu Multilink.</p>
+          </div>
+
+          <div class="multilink-visual" aria-label="Vista de ejemplo de una miniweb Multilink">
+            <img src="assets/miniweb-ejemplo.png" alt="Ejemplo de miniweb Multilink personalizada para un comercio" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="preguntas">
       <div class="container">
         <div class="section-head">
@@ -432,8 +505,8 @@
         <div class="faq-list">
           <details><summary>¿Qué diferencia hay entre la Placa QR y la Placa Multilink?</summary><p>La Placa QR dirige a un único destino que definimos para tu comercio. La Placa Multilink abre una miniweb personalizada que reúne varios enlaces e información del negocio.</p></details>
           <details><summary>¿Mis clientes necesitan descargar una aplicación?</summary><p>No. Pueden escanear el código directamente con la cámara de su celular y abrir el enlace.</p></details>
-          <details><summary>¿Qué puedo mostrar en la miniweb Multilink?</summary><p>Podés incluir WhatsApp, redes sociales, sitio web, catálogo, ubicación, horarios y otros datos útiles de tu comercio.</p></details>
-          <details><summary>¿La Placa Multilink tiene un costo mensual?</summary><p>Sí. Multilink funciona mediante un servicio mensual. Escribinos para conocer las opciones y recibir una propuesta para tu negocio.</p></details>
+          <details><summary>¿Qué puedo mostrar en la miniweb Multilink?</summary><p>Podés incluir WhatsApp, redes sociales, catálogo de productos o servicios, imágenes, archivos PDF, ubicación, horarios y otros datos útiles de tu comercio.</p></details>
+          <details><summary>¿Cuánto cuesta Multilink y qué incluye?</summary><p>Multilink tiene un abono de $6.990 pesos argentinos por mes. Incluye tu miniweb personalizada, una placa QR con calco de 20 × 20 cm para colocar en tu local, alojamiento de contenidos y archivos, y cambios y actualizaciones de contenido.</p></details>
           <details><summary>¿Puedo elegir a dónde dirige mi Placa QR?</summary><p>Sí. Definimos juntos el destino según el objetivo de tu comercio: WhatsApp, Instagram, reseñas, menú, catálogo u otro enlace.</p></details>
         </div>
       </div>
