@@ -6,6 +6,7 @@
   <meta name="description" content="LocalQR: placas QR para comercios y miniwebs multilink personalizadas. Tu negocio, más conectado.">
   <meta name="theme-color" content="#0755ff">
   <title>LocalQR | Tu negocio, más conectado</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -229,10 +230,60 @@
     .multilink-panel { display:grid; grid-template-columns:1fr 1fr; gap:54px; align-items:center; padding:48px; border:1px solid #e5eaf3; border-radius:30px; background:#fff; box-shadow:var(--shadow); }
     .multilink-copy h2 { margin:16px 0; font-family:"Space Grotesk"; font-size:clamp(36px,4.4vw,54px); line-height:1.06; letter-spacing:-.055em; }
     .multilink-copy > p { color:var(--muted); font-size:16px; }
-    .multilink-price { margin:26px 0; padding:22px 24px; border-radius:20px; color:#fff; background:linear-gradient(135deg,#101722,#1b2b43); }
-    .multilink-price small { display:block; color:#c5d2e4; font-size:12px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
-    .multilink-price strong { display:block; margin:2px 0; font-family:"Space Grotesk"; font-size:clamp(42px,5vw,58px); line-height:1.1; letter-spacing:-.06em; }
-    .multilink-price span { color:#c5d2e4; font-size:13px; }
+    .multilink-price {
+    position: relative;
+    margin: 30px 0;
+    padding: 23px 25px;
+    border-radius: 22px;
+    color: #fff;
+    background: linear-gradient(135deg, #10172a, #07152f);
+    border: 1px solid rgba(236, 22, 139, .75);
+    box-shadow:
+        0 0 12px rgba(236, 22, 139, .30),
+        0 0 30px rgba(7, 85, 255, .20);
+}
+
+.multilink-price-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 5px;
+}
+
+.multilink-price-old {
+    color: #aab2c0;
+    font-size: clamp(19px, 2.5vw, 25px);
+    font-weight: 700;
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+}
+
+.multilink-discount {
+    display: inline-block;
+    padding: 7px 15px;
+    border-radius: 50px;
+    background: #ec168b;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.multilink-price strong {
+    display: block;
+    margin: 0;
+    font-family: "Space Grotesk";
+    font-size: clamp(54px, 7vw, 76px);
+    line-height: 1.05;
+    letter-spacing: -.06em;
+    color: #fff;
+}
+
+.multilink-price > span {
+    color: #c5d2e4;
+    font-size: 14px;
+}
     .multilink-features { display:grid; grid-template-columns:1fr 1fr; gap:13px 18px; margin:24px 0 30px; padding:0; list-style:none; }
     .multilink-features li { display:flex; gap:10px; align-items:flex-start; color:#424c5c; font-size:14px; }
     .multilink-features li:before { content:"✓"; flex:0 0 auto; color:var(--blue); font-weight:900; }
@@ -463,10 +514,15 @@
             <p>Tu propia miniweb personalizada para reunir la información de tu comercio y compartirla fácilmente con tus clientes. Un espacio digital práctico, siempre disponible y pensado para tu marca.</p>
 
             <div class="multilink-price">
-              <small>Tu Multilink por solo</small>
-              <strong>$6.990</strong>
-              <span>pesos argentinos por mes</span>
-            </div>
+    <div class="multilink-price-top">
+        <span class="multilink-price-old">$8.700</span>
+        <span class="multilink-discount">20% OFF</span>
+    </div>
+
+    <strong>$6.960</strong>
+
+    <span>pesos argentinos por mes</span>
+    </div>
 
             <span class="multilink-ribbon">Todo incluido en tu abono mensual</span>
             <ul class="multilink-features">
@@ -506,7 +562,7 @@
           <details><summary>¿Qué diferencia hay entre la Placa QR y la Placa Multilink?</summary><p>La Placa QR dirige a un único destino que definimos para tu comercio. La Placa Multilink abre una miniweb personalizada que reúne varios enlaces e información del negocio.</p></details>
           <details><summary>¿Mis clientes necesitan descargar una aplicación?</summary><p>No. Pueden escanear el código directamente con la cámara de su celular y abrir el enlace.</p></details>
           <details><summary>¿Qué puedo mostrar en la miniweb Multilink?</summary><p>Podés incluir WhatsApp, redes sociales, catálogo de productos o servicios, imágenes, archivos PDF, ubicación, horarios y otros datos útiles de tu comercio.</p></details>
-          <details><summary>¿Cuánto cuesta Multilink y qué incluye?</summary><p>Multilink tiene un abono de $6.990 pesos argentinos por mes. Incluye tu miniweb personalizada, una placa QR con calco de 20 × 20 cm para colocar en tu local, alojamiento de contenidos y archivos, y cambios y actualizaciones de contenido.</p></details>
+          <details><summary>¿Cuánto cuesta Multilink y qué incluye?</summary><p>Multilink tiene un abono promocional de $6.960 pesos argentinos por mes (precio regular $8.700). Incluye tu miniweb personalizada, una placa QR con calco de 20 × 20 cm para colocar en tu local, alojamiento de contenidos y archivos, y cambios y actualizaciones de contenido.</p></details>
           <details><summary>¿Puedo elegir a dónde dirige mi Placa QR?</summary><p>Sí. Definimos juntos el destino según el objetivo de tu comercio: WhatsApp, Instagram, reseñas, menú, catálogo u otro enlace.</p></details>
         </div>
       </div>
