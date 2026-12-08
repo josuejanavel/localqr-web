@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mi Menú QR Esencial de LocalQR. Tu carta digital personalizada, con fotografías, productos y precios, accesible desde cualquier celular.">
+  <meta name="theme-color" content="#0755ff">
+  <title>Mi Menú QR Esencial | LocalQR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue:#0755ff; --blue-dark:#0344d6; --ink:#090b10;
+      --muted:#697181; --line:#e7eaf0; --soft:#f5f7fb; --white:#fff;
+      --radius:24px; --shadow:0 22px 70px rgba(9,20,50,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);background:#fff;font-family:"DM Sans",Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(1160px,calc(100% - 44px));margin:0 auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(231,234,240,.85)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand img{width:172px;display:block}
+    .nav-links{display:flex;align-items:center;gap:27px;font-size:14px;font-weight:700;color:#424957}
+    .nav-links a:hover{color:var(--blue)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;border:1px solid transparent;font-weight:800;font-size:14px;transition:.22s;cursor:pointer}
+    .btn:hover{transform:translateY(-3px)}
+    .btn-primary{background:var(--blue);color:#fff;box-shadow:0 12px 28px rgba(7,85,255,.22)}
+    .btn-primary:hover{background:var(--blue-dark)}
+    .btn-outline{border-color:#dfe4ed;background:#fff;color:var(--ink)}
+    .menu-toggle{display:none;background:none;border:0;font-size:27px;cursor:pointer}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border-radius:99px;background:#edf3ff;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--blue);display:inline-block}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,h3{font-family:"Space Grotesk",sans-serif}
+    .hero{position:relative;overflow:hidden;padding:88px 0 78px;background:radial-gradient(circle at 82% 35%,rgba(7,85,255,.10),transparent 29%),linear-gradient(180deg,#fff 0%,#f8faff 100%)}
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px}
+    h1{max-width:650px;margin:20px 0;font-size:clamp(44px,6vw,72px);line-height:1.02;letter-spacing:-.065em}
+    h1 span{color:var(--blue)}
+    .hero-copy{max-width:570px;color:#606a7a;font-size:18px;line-height:1.75}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .micro{margin-top:20px;color:#818a98;font-size:12px;font-weight:600}
+    .photo-slot{position:relative;display:flex;align-items:center;justify-content:center;min-height:420px;width:100%;overflow:hidden;border:1px dashed #cbd5e5;border-radius:26px;background:#f0f3f8}
+    .photo-slot:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(7,85,255,.035),transparent 55%)}
+    .photo-slot-label{position:relative;padding:12px 16px;border-radius:999px;background:rgba(255,255,255,.88);color:#7a8493;font-size:12px;font-weight:700;text-align:center}
+    .trust{padding:27px 0;background:linear-gradient(100deg,#fff7fc 0%,#f7f4ff 52%,#f2f6ff 100%);border-top:1px solid #f2e3ee;border-bottom:1px solid #eee5f0}
+    .trust-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;color:#252b38}
+    .trust-row span{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:12px 14px;border:1px solid #f0d6e7;border-radius:15px;background:rgba(255,255,255,.82);font-size:14px;font-weight:800;text-align:center;box-shadow:0 7px 20px rgba(160,35,105,.055)}
+    .trust-row span:before{content:"✓";display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border-radius:50%;background:#fce5f2;color:#d51b83;font-size:14px;font-weight:900}
+    section{padding:88px 0}
+    .section-head{max-width:740px;margin:0 auto 44px;text-align:center}
+    .section-head h2{margin:16px 0;font-size:clamp(32px,4.3vw,50px);line-height:1.08;letter-spacing:-.05em}
+    .section-head p{color:var(--muted);font-size:16px}
+    .problem{background:#fff}
+    .problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .problem-card{padding:29px;border:1px solid #f0dce9;border-radius:22px;background:linear-gradient(145deg,#fff 0%,#fffafd 100%);box-shadow:0 12px 32px rgba(119,32,83,.055);transition:transform .22s,box-shadow .22s,border-color .22s}
+    .problem-card:hover{transform:translateY(-5px);border-color:#e9a6ce;box-shadow:0 18px 38px rgba(177,36,117,.11)}
+    .problem-icon{width:58px;height:58px;display:grid;place-items:center;border:1.5px solid #efb5d7;border-radius:18px;background:linear-gradient(145deg,#fff0f8,#fce4f2);color:#d51b83;font-size:28px;font-weight:800;box-shadow:0 7px 18px rgba(213,27,131,.10)}
+    .problem-card h3{margin:20px 0 9px;font-size:21px}
+    .problem-card p{margin:0;color:var(--muted);font-size:14px}
+    .steps{background:var(--soft)}
+    .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .step{padding:27px;border:1px solid var(--line);border-radius:22px;background:#fff}
+    .step-num{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#edf3ff;color:var(--blue);font-family:"Space Grotesk";font-weight:700}
+    .step h3{margin:18px 0 8px;font-size:21px}
+    .step p{margin:0;color:var(--muted);font-size:14px}
+    .templates{background:#fff}
+    .template-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .template-card{overflow:hidden;border:1px solid var(--line);border-radius:24px;background:#fff}
+    .template-card.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+    .template-photo{min-height:300px;border:0;border-radius:0;background:#f0f3f8}
+    .template-card.wide .template-photo{min-height:260px}
+    .template-info{padding:23px}
+    .template-info h3{margin:0 0 5px;font-size:22px}
+    .template-info p{margin:0;color:var(--muted);font-size:14px}
+    .offer{background:linear-gradient(180deg,#f5f7fb 0%,#fff 100%)}
+    .offer-panel{display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center;padding:46px;border:1px solid #e5eaf3;border-radius:30px;background:#fff;box-shadow:var(--shadow)}
+    .offer-copy h2{margin:16px 0;font-size:clamp(35px,4.2vw,52px);line-height:1.06;letter-spacing:-.055em}
+    .offer-copy>p{color:var(--muted);font-size:16px}
+    .price-box{margin:24px 0;padding:22px 24px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#101722,#1b2b43)}
+    .price-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:3px}
+    .price-old{color:#c5d2e4;text-decoration:line-through;font-size:17px;font-weight:700}
+    .discount{padding:5px 9px;border-radius:99px;background:#eaf8f0;color:#16834b;font-size:10px;font-weight:900;letter-spacing:.05em}
+    .price-box strong{display:block;margin:2px 0;font-family:"Space Grotesk";font-size:clamp(44px,5vw,60px);line-height:1.1;letter-spacing:-.06em}
+    .price-box>span{color:#c5d2e4;font-size:13px}
+    .ribbon{display:inline-flex;padding:9px 15px;border-radius:99px;background:#eaf8f0;color:#16834b;font-size:13px;font-weight:800;letter-spacing:.045em;text-transform:uppercase}
+    .features{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin:22px 0 28px;padding:0;list-style:none}
+    .features li{display:flex;gap:9px;align-items:flex-start;color:#424c5c;font-size:13px}
+    .features li:before{content:"✓";flex:0 0 auto;color:var(--blue);font-weight:900}
+    .actions{display:flex;flex-wrap:wrap;gap:12px}
+    .offer-note{margin:13px 0 0;color:#8992a0;font-size:12px}
+    .offer-photo{min-height:470px}
+    .custom-plan{margin:24px auto 0;max-width:900px;padding:26px;border:1px solid var(--line);border-radius:22px;background:#fff;text-align:center}
+    .custom-plan h3{margin:0 0 8px;font-size:23px}
+    .custom-plan p{margin:0 auto 16px;max-width:650px;color:var(--muted);font-size:14px}
+    .benefits{background:var(--ink);color:#fff}
+    .benefits-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+    .benefits h2{margin:16px 0;font-size:clamp(35px,4.3vw,52px);line-height:1.08;letter-spacing:-.05em}
+    .benefits-copy{color:#aab2c0}
+    .benefit-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .benefit{padding:21px;border:1px solid #282e3a;border-radius:18px;background:#111722}
+    .benefit b{display:block;margin-bottom:7px}
+    .benefit span{color:#9da7b7;font-size:13px}
+    .faq-list{max-width:820px;margin:auto}
+    details{border-bottom:1px solid var(--line);padding:20px 0}
+    summary{display:flex;justify-content:space-between;gap:20px;cursor:pointer;font-weight:800;list-style:none}
+    summary::-webkit-details-marker{display:none}
+    summary:after{content:"+";color:var(--blue);font-size:22px;line-height:1}
+    details[open] summary:after{content:"−"}
+    details p{margin:13px 30px 0 0;color:var(--muted);font-size:14px}
+    .cta{padding:76px 0;background:var(--blue);color:#fff;text-align:center}
+    .cta h2{max-width:760px;margin:0 auto 16px;font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.05em}
+    .cta p{max-width:590px;margin:0 auto 26px;color:#dce7ff}
+    .cta .btn{background:#fff;color:var(--blue)}
+    footer{padding:35px 0;background:#080a0e;color:#fff}
+    .footer-row{display:flex;justify-content:space-between;align-items:center;gap:25px}
+    .footer-logo{width:145px;filter:brightness(0) invert(1)}
+    .footer-note{color:#8e97a5;font-size:12px}
+    .footer-links{display:flex;gap:20px;color:#c3cad4;font-size:13px}
+    @media(max-width:850px){
+      .nav-links{display:none;position:absolute;top:77px;left:0;right:0;padding:22px;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;gap:18px}
+      .nav-links.open{display:flex}.menu-toggle{display:block}.nav>.btn{display:none}
+      .hero-grid,.offer-panel,.benefits-grid{grid-template-columns:1fr}
+      .hero-grid{gap:25px}.hero-photo{min-height:340px}.offer-panel{gap:28px;padding:32px}
+      .offer-photo{min-height:340px}.benefits-grid{gap:32px}
+    }
+    @media(max-width:650px){
+      .container{width:min(100% - 32px,1160px)}.nav{height:70px}.brand img{width:145px}
+      .nav-links{top:69px}section{padding:68px 0}.hero{padding:56px 0 48px}
+      h1{font-size:clamp(42px,12vw,60px)}.hero-copy{font-size:16px}
+      .hero-actions,.actions{flex-direction:column}.hero-actions .btn,.actions .btn{width:100%}
+      .hero-photo{min-height:270px}.trust-row{justify-content:flex-start;gap:12px 24px}
+      .problem-grid,.steps-grid,.template-grid{grid-template-columns:1fr}
+      .template-card.wide{grid-column:auto;display:block}.template-card.wide .template-photo{min-height:240px}
+      .features,.benefit-list{grid-template-columns:1fr}
+      .trust{padding:20px 0}
+      .trust-row{grid-template-columns:1fr 1fr;gap:9px}
+      .trust-row span{min-height:58px;padding:10px 8px;font-size:12px;line-height:1.3}
+      .problem-card{padding:24px}
+      .offer-panel{padding:22px}.offer-photo{min-height:260px}
+      .footer-row{flex-direction:column;text-align:center}.footer-links{flex-wrap:wrap;justify-content:center}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="../index.html" aria-label="LocalQR, inicio">
+        <img src="../assets/logo-localqr.png" alt="LocalQR">
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#disenos">Diseños</a>
+        <a href="#plan">Qué incluye</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+      <a class="btn btn-primary" href="https://wa.me/5492646107820?text=Hola%20LocalQR%2C%20quiero%20consultar%20por%20Mi%20Men%C3%BA%20QR%20Esencial" target="_blank" rel="noopener">Consultar <span>↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow"><i></i> Una solución de LocalQR</span>
+          <h1>Tu menú digital.<br><span>Una mejor forma</span> de mostrar tu negocio.</h1>
+          <p class="hero-copy">Presentá tus productos, fotografías y precios en una carta digital diseñada para tu comercio. Tus clientes la abren desde cualquier celular con un simple escaneo.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#plan">Conocé el plan <span>↓</span></a>
+            <a class="btn btn-outline" href="https://wa.me/5492646107820?text=Hola%20LocalQR%2C%20quiero%20ver%20c%C3%B3mo%20funciona%20Mi%20Men%C3%BA%20QR" target="_blank" rel="noopener">Hablemos por WhatsApp</a>
+          </div>
+          <div class="micro">Sin aplicaciones · Fácil de consultar · Pensado para tu negocio</div>
+        </div>
+        <!-- ESPACIO PARA FOTOGRAFÍA PRINCIPAL: insertar aquí el mockup fotográfico del menú en un celular. -->
+        <div class="photo-slot hero-photo" role="img" aria-label="Espacio reservado para fotografía de un menú digital en un celular">
+          <span class="photo-slot-label">Espacio reservado para fotografía principal</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust">
+      <div class="container trust-row">
+        <span>Diseñado para celulares</span>
+        <span>Personalizado para tu marca</span>
+        <span>Actualizaciones incluidas</span>
+        <span>10 calcomanías QR</span>
+      </div>
+    </div>
+
+    <section class="problem">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><i></i> Una forma más práctica de mostrar tu carta</span>
+          <h2>Tu menú siempre disponible para tus clientes.</h2>
+          <p>Dejá atrás las limitaciones de las cartas impresas y ofrecé una experiencia más cómoda y actual.</p>
+        </div>
+        <div class="problem-grid">
+          <article class="problem-card"><div class="problem-icon">↻</div><h3>Actualizá sin reimprimir</h3><p>Cuando cambian tus precios o productos, podés solicitar la actualización de tu menú digital.</p></article>
+          <article class="problem-card"><div class="problem-icon">▣</div><h3>Acceso con un escaneo</h3><p>Tus clientes consultan la carta desde su celular, sin descargar aplicaciones.</p></article>
+          <article class="problem-card"><div class="problem-icon">✦</div><h3>Mostrá mejor tus productos</h3><p>Una presentación visual con fotografías, descripciones y precios para cada producto.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps" id="como-funciona">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><i></i> Simple para vos y tus clientes</span>
+          <h2>De tu local al celular de tus clientes.</h2>
+          <p>Nosotros preparamos el menú. Vos lo compartís en tu comercio y tus clientes lo consultan cuando quieran.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step"><div class="step-num">01</div><h3>Nos compartís tu carta</h3><p>Nos enviás el logo, los datos del comercio, los productos, precios y fotografías.</p></article>
+          <article class="step"><div class="step-num">02</div><h3>Preparamos tu menú</h3><p>Adaptamos una plantilla al rubro y a la identidad visual de tu negocio.</p></article>
+          <article class="step"><div class="step-num">03</div><h3>Lo compartís con un QR</h3><p>Recibís el enlace y 10 calcomanías QR para que tus clientes accedan fácilmente.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="templates" id="disenos">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><i></i> Diseños según tu rubro</span>
+          <h2>Una presentación pensada para tu tipo de negocio.</h2>
+          <p>Elegimos una línea visual según tu actividad y la adaptamos con el nombre, logo y colores de tu comercio.</p>
+        </div>
+        <div class="template-grid">
+          <!-- Cada bloque de fotografía queda reservado para incorporar imágenes reales de demostración. -->
+          <article class="template-card">
+            <div class="photo-slot template-photo" role="img" aria-label="Espacio para fotografía de menú de cafetería"><span class="photo-slot-label">Fotografía de demostración</span></div>
+            <div class="template-info"><h3>Café & Coffee Shop</h3><p>Una estética cálida, con tonos crema y café.</p></div>
+          </article>
+          <article class="template-card">
+            <div class="photo-slot template-photo" role="img" aria-label="Espacio para fotografía de menú de hamburguesería"><span class="photo-slot-label">Fotografía de demostración</span></div>
+            <div class="template-info"><h3>Burger & Fast Food</h3><p>Un estilo urbano, oscuro y de alto contraste.</p></div>
+          </article>
+          <article class="template-card">
+            <div class="photo-slot template-photo" role="img" aria-label="Espacio para fotografía de menú de pizzería"><span class="photo-slot-label">Fotografía de demostración</span></div>
+            <div class="template-info"><h3>Pizzerías</h3><p>Colores crema, rojo y detalles oliva.</p></div>
+          </article>
+          <article class="template-card">
+            <div class="photo-slot template-photo" role="img" aria-label="Espacio para fotografía de menú de bar"><span class="photo-slot-label">Fotografía de demostración</span></div>
+            <div class="template-info"><h3>Bares & Drinks</h3><p>Una presentación elegante y sofisticada.</p></div>
+          </article>
+          <article class="template-card wide">
+            <div class="photo-slot template-photo" role="img" aria-label="Espacio para fotografía de menú de restaurante"><span class="photo-slot-label">Fotografía de demostración</span></div>
+            <div class="template-info"><h3>Restaurantes</h3><p>Una línea limpia y elegante, adaptable a restaurantes y propuestas gastronómicas variadas.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="offer" id="plan">
+      <div class="container">
+        <div class="offer-panel">
+          <div class="offer-copy">
+            <span class="eyebrow"><i></i> Conocé Mi Menú QR Esencial</span>
+            <h2>Todo lo que necesitás para digitalizar tu carta.</h2>
+            <p>Tu propio menú digital, personalizado para tu comercio y disponible para tus clientes desde cualquier celular.</p>
+            <div class="price-box">
+              <div class="price-top"><span class="price-old">$19.990</span><span class="discount">18% OFF</span></div>
+              <strong>$16.430</strong>
+              <span>pesos argentinos por mes</span>
+            </div>
+            <span class="ribbon">Todo incluido en tu abono mensual</span>
+            <ul class="features">
+              <li>Menú digital personalizado según tu rubro</li>
+              <li>Hasta 50 productos y 8 categorías</li>
+              <li>Fotografías proporcionadas por el comercio</li>
+              <li>Nombre, descripción y precio de cada producto</li>
+              <li>10 calcomanías QR para tu local</li>
+              <li>4 solicitudes de actualización por mes</li>
+              <li>Botón opcional para consultas por WhatsApp</li>
+              <li>Asistencia para agregar el menú a Google Maps</li>
+              <li>Alojamiento y mantenimiento</li>
+              <li>Activación inicial sin cargo</li>
+            </ul>
+            <div class="actions">
+              <!-- REEMPLAZAR el enlace temporal de WhatsApp por el enlace de suscripción recurrente de Mercado Pago cuando esté creado. -->
+              <a class="btn btn-primary" href="https://wa.me/5492646107820?text=Hola%20LocalQR%2C%20quiero%20contratar%20Mi%20Men%C3%BA%20QR%20Esencial" target="_blank" rel="noopener">Quiero mi menú QR <span>↗</span></a>
+              <a class="btn btn-outline" href="https://wa.me/5492646107820?text=Hola%20LocalQR%2C%20tengo%20una%20consulta%20sobre%20Mi%20Men%C3%BA%20QR%20Esencial" target="_blank" rel="noopener">Tengo una consulta</a>
+            </div>
+            <p class="offer-note">Abono mensual, sin permanencia mínima. El importe puede actualizarse con aviso previo. Las fotografías de los productos son proporcionadas por el comercio.</p>
+          </div>
+          <!-- ESPACIO PARA FOTOGRAFÍA: insertar aquí un mockup real del menú en un teléfono o una escena gastronómica con celular. -->
+          <div class="photo-slot offer-photo" role="img" aria-label="Espacio reservado para fotografía del menú digital">
+            <span class="photo-slot-label">Espacio reservado para fotografía del servicio</span>
+          </div>
+        </div>
+
+        <div class="custom-plan">
+          <h3>¿Buscás algo completamente diferente?</h3>
+          <p>También desarrollamos menús digitales personalizados, con diseño y estructura exclusivos según las necesidades de tu negocio.</p>
+          <a class="btn btn-outline" href="https://wa.me/5492646107820?text=Hola%20LocalQR%2C%20quiero%20consultar%20por%20un%20men%C3%BA%20QR%20personalizado" target="_blank" rel="noopener">Consultar por un menú personalizado ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div class="container benefits-grid">
+        <div>
+          <span class="eyebrow"><i></i> Tu comercio, más cerca</span>
+          <h2>Una carta disponible incluso antes de llegar a tu local.</h2>
+          <p class="benefits-copy">Además del código QR, te ayudamos a compartir el enlace de tu menú para que tus clientes puedan consultarlo desde otros canales, incluido el perfil de Google de tu comercio cuando esté disponible esa opción.</p>
+        </div>
+        <div class="benefit-list">
+          <div class="benefit"><b>Siempre accesible</b><span>Un enlace para compartir en redes, WhatsApp y otros canales.</span></div>
+          <div class="benefit"><b>Tu marca presente</b><span>Una presentación adaptada a la identidad de tu negocio.</span></div>
+          <div class="benefit"><b>Actualizaciones simples</b><span>Solicitá cambios de productos y precios dentro del plan.</span></div>
+          <div class="benefit"><b>Acceso directo</b><span>Un botón opcional para que tus clientes contacten al local por WhatsApp.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="preguntas">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><i></i> Preguntas frecuentes</span>
+          <h2>Lo que quizás quieras saber.</h2>
+          <p>Si tenés otra consulta, escribinos y te asesoramos.</p>
+        </div>
+        <div class="faq-list">
+          <details><summary>¿Mis clientes necesitan descargar una aplicación?</summary><p>No. Pueden escanear el código con la cámara de su celular y abrir el menú desde el navegador.</p></details>
+          <details><summary>¿Cuántos productos puedo incluir?</summary><p>Mi Menú QR Esencial permite incluir hasta 50 productos distribuidos en un máximo de 8 categorías.</p></details>
+          <details><summary>¿Quién proporciona las fotografías?</summary><p>El comercio proporciona las fotografías de sus productos y LocalQR las adapta para incorporarlas al menú.</p></details>
+          <details><summary>¿Puedo actualizar precios y productos?</summary><p>Sí. El abono incluye cuatro solicitudes de actualización por mes. Cada solicitud puede agrupar varios cambios relacionados.</p></details>
+          <details><summary>¿Puedo cancelar cuando quiera?</summary><p>Sí. No hay permanencia mínima. Podés cancelar la suscripción y conservar el acceso durante el período que ya hayas abonado.</p></details>
+          <details><summary>¿El menú permite recibir pedidos?</summary><p>El menú es informativo. Puede incluir un botón opcional para comunicarse directamente con el comercio por WhatsApp, pero no es un sistema de pedidos ni de gestión gastronómica.</p></details>
+          <details><summary>¿El precio puede cambiar?</summary><p>El precio promocional de contratación es de $16.430 mensuales. Los importes podrán actualizarse con comunicación previa.</p></details>
+          <details><summary>¿Cuánto demora la puesta en marcha?</summary><p>El plazo estimado es de 5 a 7 días hábiles desde que recibimos toda la información y las fotografías necesarias.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2>Tu negocio merece una carta a la altura de lo que ofrecés.</h2>
+        <p>Contanos qué tipo de comercio tenés y empezá a mostrar tu menú de una forma más simple y profesional.</p>
+        <a class="btn" href="https://wa.me/5492646107820?text=Hola%20LocalQR%2C%20quiero%20informaci%C3%B3n%20sobre%20Mi%20Men%C3%BA%20QR%20Esencial" target="_blank" rel="noopener">Hablemos por WhatsApp ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <a href="../index.html"><img class="footer-logo" src="../assets/logo-localqr.png" alt="LocalQR"></a>
+      <div class="footer-note">© <span id="year"></span> LocalQR. Tu menú, siempre disponible.</div>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/localqrsanjuan/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://wa.me/5492646107820" target="_blank" rel="noopener">WhatsApp ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle=document.getElementById("menuToggle");
+    const navLinks=document.getElementById("navLinks");
+    menuToggle.addEventListener("click",()=>{
+      const isOpen=navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded",String(isOpen));
+      menuToggle.textContent=isOpen?"×":"☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded","false");
+      menuToggle.textContent="☰";
+    }));
+    document.getElementById("year").textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
