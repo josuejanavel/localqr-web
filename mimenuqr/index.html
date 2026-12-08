@@ -144,6 +144,14 @@
       .footer-row{flex-direction:column;text-align:center}.footer-links{flex-wrap:wrap;justify-content:center}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+    /* Imágenes de las fotografías */
+.photo-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
   </style>
 </head>
 <body>
@@ -177,9 +185,9 @@
           <div class="micro">Sin aplicaciones · Fácil de consultar · Pensado para tu negocio</div>
         </div>
         <!-- ESPACIO PARA FOTOGRAFÍA PRINCIPAL: insertar aquí el mockup fotográfico del menú en un celular. -->
-        <div class="photo-slot hero-photo" role="img" aria-label="Espacio reservado para fotografía de un menú digital en un celular">
-          <span class="photo-slot-label">Espacio reservado para fotografía principal</span>
-        </div>
+        <div class="photo-slot hero-photo">
+  <img src="imagenes/portada-menu.jpg" alt="Menú digital LocalQR">
+</div>
       </div>
     </section>
 
